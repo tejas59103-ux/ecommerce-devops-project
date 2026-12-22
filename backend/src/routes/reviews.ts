@@ -1,11 +1,10 @@
 import express, { Request, Response } from 'express';
 import Joi from 'joi';
 import { v4 as uuidv4 } from 'uuid';
-import { authenticateToken, AuthRequest } from '../middleware/auth';
+import { authenticateToken } from '../middleware/auth';
 import { mockReviews } from '../data/reviews';
-import { mockProducts } from '../data/products';
-import { mockUsers } from '../data/users';
-import { ApiResponse } from '../types';
+import { mockProducts, mockUsers } from '../data/mockData';
+import { ApiResponse, AuthRequest } from '../types';
 
 const router = express.Router();
 
@@ -208,7 +207,7 @@ router.put('/:id', authenticateToken, (req: AuthRequest, res: Response) => {
       mockProducts[productIndex].updatedAt = new Date().toISOString();
     }
 
-    const response: ApiResponse<typeof mockReviews[reviewIndex]> = {
+    const response: ApiResponse<(typeof mockReviews)[number]> = {
       success: true,
       data: mockReviews[reviewIndex],
       message: 'Review updated successfully'
