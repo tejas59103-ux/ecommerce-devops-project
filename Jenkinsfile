@@ -33,5 +33,11 @@ pipeline {
                 }
             }
         }
+        stage('Docker Build') {
+            steps {
+                sh 'docker build -t ecommerce-backend:jenkins-$BUILD_NUMBER ./backend'
+                sh 'docker build -t ecommerce-frontend:jenkins-$BUILD_NUMBER ./frontend'
+            }
+        }
     }
 }
