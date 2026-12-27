@@ -2,7 +2,7 @@
 
 import Link from 'next/link'
 import { motion } from 'framer-motion'
-import { Facebook, Twitter, Instagram, Linkedin, Mail, Phone, MapPin } from 'lucide-react'
+import { Mail, Phone, MapPin } from 'lucide-react'
 
 const footerLinks = {
   shop: [
@@ -35,10 +35,10 @@ const footerLinks = {
 }
 
 const socialLinks = [
-  { name: 'Facebook', icon: Facebook, href: '#' },
-  { name: 'Twitter', icon: Twitter, href: '#' },
-  { name: 'Instagram', icon: Instagram, href: '#' },
-  { name: 'LinkedIn', icon: Linkedin, href: '#' },
+  { name: 'Facebook', href: '#' },
+  { name: 'Twitter', href: '#' },
+  { name: 'Instagram', href: '#' },
+  { name: 'LinkedIn', href: '#' },
 ]
 
 export default function Footer() {
@@ -202,7 +202,7 @@ export default function Footer() {
                   className="p-2 bg-secondary-800 rounded-lg hover:bg-primary-600 transition-colors"
                   aria-label={social.name}
                 >
-                  <social.icon size={20} />
+                  <span className="text-sm">{social.name}</span>
                 </motion.a>
               ))}
             </div>

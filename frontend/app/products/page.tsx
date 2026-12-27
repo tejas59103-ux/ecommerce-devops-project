@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { Suspense, useState, useEffect } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { Filter, Grid, List, SlidersHorizontal } from 'lucide-react'
@@ -10,7 +10,7 @@ import ProductCard from '@/components/ProductCard'
 import ProductFilters from '@/components/ProductFilters'
 import Pagination from '@/components/Pagination'
 
-export default function ProductsPage() {
+function ProductsPageContent() {
   const searchParams = useSearchParams()
   const [products, setProducts] = useState<Product[]>([])
   const [loading, setLoading] = useState(true)
@@ -271,3 +271,5 @@ export default function ProductsPage() {
     </div>
   )
 }
+
+export default function ProductsPage() { return <Suspense fallback={<div>Loading...</div>}><ProductsPageContent /></Suspense> }
